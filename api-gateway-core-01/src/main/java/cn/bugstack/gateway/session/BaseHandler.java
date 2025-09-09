@@ -1,7 +1,6 @@
 package cn.bugstack.gateway.session;
 
 
-import com.sun.xml.internal.ws.client.SenderException;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.SimpleChannelInboundHandler;

@@ -1,4 +1,6 @@
+import cn.bugstack.gateway.session.GenericReferenceSessionFactoryBuilder;
 import cn.bugstack.gateway.session.SessionServer;
+import cn.bugstack.gateway.session.configuration.Configuration;
 import io.netty.channel.Channel;
 import org.junit.Test;
 import org.slf4j.Logger;
@@ -15,29 +17,26 @@ import java.util.concurrent.Future;
  */
 public class ApiTest {
 
+
     private final Logger logger = LoggerFactory.getLogger(ApiTest.class);
 
+
+
+
+    /**
+     * 测试：http://localhost:7397/sayHi
+     */
     @Test
-    public void test() throws ExecutionException, InterruptedException {
+    public void test_GenericReference() throws InterruptedException, ExecutionException {
+        Configuration configuration = new Configuration();
+        //
+        configuration.addGenericReference("api-gateway-test", "cn.bugstack.gateway.rpc.IActivityBooth", "sayHi");
 
-        SessionServer sessionServer=new SessionServer();
-        Future<Channel> future = Executors.newFixedThreadPool(2).submit(sessionServer);
+        GenericReferenceSessionFactoryBuilder builder = new GenericReferenceSessionFactoryBuilder();
+        Future<Channel> future = builder.build(configuration);
 
-
-        Channel channel = future.get();
-
-
-
-        if (null == channel) throw new RuntimeException("netty server start error channel is null");
-
-        while (!channel.isActive()) {
-            logger.info("NettyServer启动服务 ...");
-            Thread.sleep(500);
-        }
-        logger.info("NettyServer启动服务完成 {}", channel.localAddress());
+        logger.info("服务启动完成 {}", future.get().id());
 
         Thread.sleep(Long.MAX_VALUE);
-
-
     }
     }

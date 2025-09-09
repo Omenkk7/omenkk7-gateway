@@ -1,6 +1,6 @@
 package cn.bugstack.gateway.session;
 
-
+import cn.bugstack.gateway.session.configuration.Configuration;
 import cn.bugstack.gateway.session.handler.SessionServerHandler;
 import io.netty.channel.ChannelInitializer;
 import io.netty.channel.ChannelPipeline;
@@ -17,6 +17,12 @@ import io.netty.handler.codec.http.HttpResponseEncoder;
  */
 public class SessionChannelInitializer extends ChannelInitializer<SocketChannel> {
 
+    private final Configuration configuration;
+
+    public SessionChannelInitializer(Configuration configuration) {
+        this.configuration = configuration;
+    }
+
 
     @Override
     protected void initChannel(SocketChannel channel) throws Exception {
@@ -24,6 +30,6 @@ public class SessionChannelInitializer extends ChannelInitializer<SocketChannel>
         line.addLast(new HttpRequestDecoder());
         line.addLast(new HttpResponseEncoder());
         line.addLast(new HttpObjectAggregator(1024 * 1024));
-        line.addLast(new SessionServerHandler());
+        line.addLast(new SessionServerHandler(configuration));
     }
 }

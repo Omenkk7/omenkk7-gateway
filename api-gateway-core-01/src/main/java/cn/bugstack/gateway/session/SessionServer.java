@@ -1,6 +1,7 @@
 package cn.bugstack.gateway.session;
 
 
+import cn.bugstack.gateway.session.configuration.Configuration;
 import cn.bugstack.gateway.session.handler.SessionServerHandler;
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.Channel;
@@ -25,6 +26,8 @@ public class SessionServer implements Callable<Channel> {
     private final Logger logger = LoggerFactory.getLogger(SessionServer.class);
 
 
+    private Configuration configuration;
+
 
     //处理连接线程池(boss)
     private final EventLoopGroup boss=new NioEventLoopGroup(1);
@@ -34,6 +37,10 @@ public class SessionServer implements Callable<Channel> {
     private  Channel channel;
 
 
+
+    public SessionServer(Configuration configuration) {
+        this.configuration=configuration;
+    }
 
     /**
      * Computes a result, or throws an exception if unable to do so.
@@ -49,7 +56,7 @@ public class SessionServer implements Callable<Channel> {
             bootstrap.group(boss, work)
             .channel(NioServerSocketChannel.class)
                     .option(ChannelOption.SO_BACKLOG, 128)
-                    .childHandler(new SessionChannelInitializer());
+                    .childHandler(new SessionChannelInitializer(configuration));
 
         
            channelFuture = bootstrap.bind(new InetSocketAddress(7397)).syncUninterruptibly();

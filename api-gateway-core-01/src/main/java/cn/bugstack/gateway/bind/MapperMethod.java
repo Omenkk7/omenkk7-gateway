@@ -1,0 +1,50 @@
+package cn.bugstack.gateway.bind;
+
+
+import cn.bugstack.gateway.mapping.HttpCommandType;
+import cn.bugstack.gateway.mapping.HttpStatement;
+import cn.bugstack.gateway.session.Configuration;
+import cn.bugstack.gateway.session.GatewaySession;
+
+import java.lang.reflect.Method;
+/**
+ * @author omenkk7
+ * @description
+ * HTTP方法路由 ：根据HTTP请求类型（GET、POST、PUT、DELETE）进行分发
+ * 调用委托 ：将具体的执行委托给 GatewaySession 的相应方法
+ * 统一入口 ：作为所有HTTP请求的统一处理入口点
+ * @create 2025/9/9
+ */
+public class MapperMethod {
+
+    private String uri;
+    private final HttpCommandType command;
+
+
+    public MapperMethod(String uri, Method method, HttpCommandType httpCommandType) {
+        this.uri = uri;
+        this.command =httpCommandType;
+    }
+
+
+    //调度
+    public Object execute(GatewaySession gatewaySession,Object args) {
+        Object res=null;
+        switch (command){
+            case GET:
+                res=gatewaySession.get(uri,args);
+                break;
+            case POST:
+                break;
+            case PUT:
+                break;
+            case DELETE:
+                break;
+            default:
+                throw new RuntimeException("Unknown execution method for: " + command);
+
+        }
+        return res;
+
+    }
+}

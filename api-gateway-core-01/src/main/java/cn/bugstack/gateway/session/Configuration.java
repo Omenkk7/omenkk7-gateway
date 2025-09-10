@@ -1,7 +1,8 @@
-package cn.bugstack.gateway.session.configuration;
+package cn.bugstack.gateway.session;
 
-import cn.bugstack.gateway.bind.GenericReferenceRegistry;
+import cn.bugstack.gateway.bind.MapperRegistry;
 import cn.bugstack.gateway.bind.IGenericReference;
+import cn.bugstack.gateway.mapping.HttpStatement;
 import org.apache.dubbo.config.ApplicationConfig;
 import org.apache.dubbo.config.ReferenceConfig;
 import org.apache.dubbo.config.RegistryConfig;
@@ -16,9 +17,11 @@ import java.util.Map;
  */
 public class Configuration {
 
-    private final GenericReferenceRegistry registry=new GenericReferenceRegistry(this);
+    private final MapperRegistry mapperRegistry =new MapperRegistry(this);
 
     final String gatewayName="api-gateway-test";
+    //接口信息存储集合
+    private final Map<String,HttpStatement> httpStatements=new HashMap();
     //rpc应用服务配置项
     private final Map<String,ApplicationConfig> applicationConfigMap =new HashMap<>();
     //rpc注册中心配置项
@@ -67,11 +70,31 @@ public class Configuration {
     }
 
 
-    public void addGenericReference(String application, String interfaceName, String methodName) {
-        registry.addGenericReference(application,interfaceName,methodName);
+//---
+    /**
+     * RPC服务注册
+     */
+    public void addMapper(HttpStatement httpStatement){
+        mapperRegistry.addMapper(httpStatement);
     }
 
-    public IGenericReference getGenericReference(String methodName) {
-        return registry.getGenericReference(methodName);
+    /**
+     * 获取gc代理对象
+     * @param uri
+     * @param gatewaySession
+     * @return
+     */
+
+    public IGenericReference getMapper(String uri,GatewaySession gatewaySession){
+      return mapperRegistry.getMapper(uri,gatewaySession);
     }
+
+    public void addHttpStatement(HttpStatement httpStatement){
+        httpStatements.put(httpStatement.getUri(),httpStatement);
+    }
+
+    public HttpStatement getHttpStatement(String uri){
+        return httpStatements.get(uri);
+    }
+
 }

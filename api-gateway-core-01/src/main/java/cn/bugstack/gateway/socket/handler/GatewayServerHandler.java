@@ -1,53 +1,44 @@
-package cn.bugstack.gateway.session.handler;
+package cn.bugstack.gateway.socket.handler;
 
 
 import cn.bugstack.gateway.bind.IGenericReference;
-import cn.bugstack.gateway.session.BaseHandler;
-import cn.bugstack.gateway.session.configuration.Configuration;
+import cn.bugstack.gateway.session.GatewaySession;
+import cn.bugstack.gateway.session.defaults.DefaultGatewaySessionFactory;
+import cn.bugstack.gateway.socket.BaseHandler;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandlerContext;
-import io.netty.channel.ChannelHandler.Sharable;
 import io.netty.handler.codec.http.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * @author omenkk7
- * @description 会话pipeline自定义处理器
- * @create 2025/8/6
+ * @description 会话服务处理器 调用会话服务，进行消息处理
+ * @create 2025/9/10
  */
+public class GatewayServerHandler extends BaseHandler<FullHttpRequest> {
 
-public class SessionServerHandler extends BaseHandler<FullHttpRequest> {
+private final DefaultGatewaySessionFactory gatewaySessionFactory;
 
-    private final Logger logger = LoggerFactory.getLogger(SessionServerHandler.class);
-
-    private final Configuration configuration;
-
-
-    public SessionServerHandler(Configuration configuration){
-        this.configuration=configuration;
+    public GatewayServerHandler(DefaultGatewaySessionFactory gatewaySessionFactory) {
+    this.gatewaySessionFactory=gatewaySessionFactory;
     }
+
+
+
     @Override
     protected void session(ChannelHandlerContext ctx, Channel channel, FullHttpRequest request) {
-
-        logger.info("网关接收请求 uri：{} method：{}", request.uri(), request.method());
-
-        // 返回信息控制：简单处理
-        String methodName = request.uri().substring(1);
-        if (methodName.equals("favicon.ico")) return;
-
-        // 返回信息处理
+        String uri = request.uri();
+        //过滤浏览器无效请求
+        if (uri.equals("/favicon.ico")) return;
+        //创建会话
+        GatewaySession gatewaySession = gatewaySessionFactory.openSession();
+        IGenericReference genericReference = gatewaySession.getMapper(uri);
+        String result = genericReference.$invoke("test"+" "+System.currentTimeMillis());
+        // 返回消息构建
         DefaultFullHttpResponse response = new DefaultFullHttpResponse(HttpVersion.HTTP_1_1, HttpResponseStatus.OK);
-
-        // 服务泛化调用
-        IGenericReference reference = configuration.getGenericReference("sayHi");
-        String result = reference.$invoke("test") + " " + System.currentTimeMillis();
-
-        // 设置回写数据
+        // 写入消息内容
         response.content().writeBytes(JSON.toJSONBytes(result, SerializerFeature.PrettyFormat));
-
         // 头部信息设置
         HttpHeaders heads = response.headers();
         // 返回内容类型

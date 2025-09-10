@@ -1,4 +1,4 @@
-package cn.bugstack.gateway.session;
+package cn.bugstack.gateway.socket;
 
 
 import io.netty.channel.Channel;

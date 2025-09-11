@@ -1,6 +1,9 @@
 package cn.bugstack.gateway.session.defaults;
 
 
+import cn.bugstack.gateway.datasource.DataSource;
+import cn.bugstack.gateway.datasource.DataSourceFactory;
+import cn.bugstack.gateway.datasource.unpooled.UnpooledDataSourceFactory;
 import cn.bugstack.gateway.session.Configuration;
 import cn.bugstack.gateway.session.GatewaySession;
 import cn.bugstack.gateway.session.GatewaySessionFactory;
@@ -19,8 +22,13 @@ public class DefaultGatewaySessionFactory implements GatewaySessionFactory {
     }
 
     @Override
-    public GatewaySession openSession() {
-       return new DefaultGatewaySession(configuration);
+    public GatewaySession openSession(String uri) {
+        //注册数据源工厂，进行数据源构建和获取
+        DataSourceFactory dataSourceFactory=new UnpooledDataSourceFactory();
+        dataSourceFactory.setDataSourceConfiguration(configuration,uri);
+        DataSource dataSource = dataSourceFactory.getDataSource();
+        //生成会话(携带数据源服务)
+       return new DefaultGatewaySession(configuration,uri,dataSource);
     }
 
 

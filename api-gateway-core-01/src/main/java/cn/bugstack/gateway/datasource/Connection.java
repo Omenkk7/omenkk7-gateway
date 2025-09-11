@@ -10,7 +10,7 @@ import java.util.zip.Inflater;
  */
 public interface Connection {
     /**
-     * 发起rpc远程调用接口
+     * 发起泛化调用
      * @param method
      * @param paramterTypes
      * @param paramterNames

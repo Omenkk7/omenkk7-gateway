@@ -6,6 +6,7 @@ import cn.bugstack.gateway.mapping.HttpStatement;
 import cn.bugstack.gateway.session.Configuration;
 import cn.bugstack.gateway.session.GatewaySession;
 
+
 import java.lang.reflect.Method;
 /**
  * @author omenkk7
@@ -17,13 +18,14 @@ import java.lang.reflect.Method;
  */
 public class MapperMethod {
 
-    private String uri;
+    private String methodName;
     private final HttpCommandType command;
 
 
-    public MapperMethod(String uri, Method method, HttpCommandType httpCommandType) {
-        this.uri = uri;
-        this.command =httpCommandType;
+    public MapperMethod(String uri, Method method, Configuration configuration) {
+        HttpStatement httpStatement = configuration.getHttpStatement(uri);
+        this.methodName=httpStatement.getMethodName();
+        this.command=httpStatement.getHttpCommandType();
     }
 
 
@@ -32,7 +34,7 @@ public class MapperMethod {
         Object res=null;
         switch (command){
             case GET:
-                res=gatewaySession.get(uri,args);
+                res=gatewaySession.get(methodName,args);
                 break;
             case POST:
                 break;

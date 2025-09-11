@@ -44,6 +44,7 @@ public class DubboConnection implements Connection {
      */
     @Override
     public Object execute(String methodName, String[] paramterTypes, String[] paramterNames, Object[] args) {
-        genericService.$invoke(methodName,paramterTypes,args);
+        Object result = genericService.$invoke(methodName, paramterTypes, args);
+        return result;
     }
 }

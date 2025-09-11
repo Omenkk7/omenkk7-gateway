@@ -31,9 +31,9 @@ private final String uri;
     @Override
     public Object intercept(Object o, Method method, Object[] args, MethodProxy methodProxy) throws Throwable {
         //获取方法mapper配置
-     MapperMethod mapperMethod=new MapperMethod(uri,method,getHttpCommandType(uri,gatewaySession));
+     MapperMethod mapperMethod=new MapperMethod(uri,method,gatewaySession.getConfiguration());
 
-     return mapperMethod.execute(gatewaySession,args);
+     return mapperMethod.execute(gatewaySession,args[0]);
 
 
     }

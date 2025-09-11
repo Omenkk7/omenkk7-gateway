@@ -10,6 +10,8 @@ import com.alibaba.fastjson.serializer.SerializerFeature;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.handler.codec.http.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author omenkk7
@@ -17,6 +19,9 @@ import io.netty.handler.codec.http.*;
  * @create 2025/9/10
  */
 public class GatewayServerHandler extends BaseHandler<FullHttpRequest> {
+
+    private final Logger logger = LoggerFactory.getLogger(GatewayServerHandler.class);
+
 
 private final DefaultGatewaySessionFactory gatewaySessionFactory;
 
@@ -28,11 +33,12 @@ private final DefaultGatewaySessionFactory gatewaySessionFactory;
 
     @Override
     protected void session(ChannelHandlerContext ctx, Channel channel, FullHttpRequest request) {
+        logger.info("网关接收请求 uri：{} method：{}", request.uri(), request.method());
         String uri = request.uri();
         //过滤浏览器无效请求
         if (uri.equals("/favicon.ico")) return;
         //创建会话
-        GatewaySession gatewaySession = gatewaySessionFactory.openSession();
+        GatewaySession gatewaySession = gatewaySessionFactory.openSession(uri);
         IGenericReference genericReference = gatewaySession.getMapper(uri);
         String result = genericReference.$invoke("test"+" "+System.currentTimeMillis());
         // 返回消息构建

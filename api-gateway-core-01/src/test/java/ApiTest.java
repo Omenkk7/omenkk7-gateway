@@ -24,12 +24,11 @@ public class ApiTest {
 
 
 
-
     /**
-     * 测试：http://localhost:7397/sayHi
+     * 测试：http://localhost:7397/wg/activity/sayHi
      */
     @Test
-    public void test_GenericReference() throws InterruptedException, ExecutionException {
+    public void test_gateway() throws InterruptedException, ExecutionException {
         // 1. 创建配置信息加载注册
         Configuration configuration = new Configuration();
         HttpStatement httpStatement = new HttpStatement(

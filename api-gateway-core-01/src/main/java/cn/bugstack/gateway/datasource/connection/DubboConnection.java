@@ -15,7 +15,7 @@ import java.sql.Ref;
 /**
  * @author omenkk7
  * @description Dubbo连接
- * 保存genericService及其调用逻辑
+ * 根据配置信息生成且保存genericService及其调用逻辑
  * @create 2025/9/10
  */
 public class DubboConnection implements Connection {

@@ -42,7 +42,6 @@ public class DefaultGatewaySession implements GatewaySession {
      */
     @Override
     public Object get(String methodName, Object parameter) {
-
         Connection connection = dataSource.getConnection();
         return connection.execute(methodName, new String[]{"java.lang.String"}, new String[]{"name"}, new Object[]{parameter});
 
@@ -57,7 +56,6 @@ public class DefaultGatewaySession implements GatewaySession {
     @Override
     public IGenericReference getMapper(String uri) {
 return configuration.getMapper(uri,this);
-
     }
 
     /**

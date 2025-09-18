@@ -8,6 +8,8 @@ import cn.bugstack.gateway.session.GatewaySession;
 
 
 import java.lang.reflect.Method;
+import java.util.Map;
+
 /**
  * @author omenkk7
  * @description
@@ -30,11 +32,11 @@ public class MapperMethod {
 
 
     //调度
-    public Object execute(GatewaySession gatewaySession,Object args) {
+    public Object execute(GatewaySession gatewaySession, Map<String,Object> params) {
         Object res=null;
         switch (command){
             case GET:
-                res=gatewaySession.get(methodName,args);
+                res=gatewaySession.get(methodName,params);
                 break;
             case POST:
                 break;

@@ -9,6 +9,7 @@ import net.sf.cglib.proxy.MethodProxy;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author omenkk7
@@ -33,7 +34,7 @@ private final String uri;
         //获取方法mapper配置
      MapperMethod mapperMethod=new MapperMethod(uri,method,gatewaySession.getConfiguration());
 
-     return mapperMethod.execute(gatewaySession,args[0]);
+     return mapperMethod.execute(gatewaySession,(Map<String, Object>) args[0]);
 
 
     }

@@ -4,6 +4,8 @@ package cn.bugstack.gateway.session;
 import cn.bugstack.gateway.bind.IGenericReference;
 import jdk.nashorn.internal.runtime.regexp.joni.Config;
 
+import java.util.Map;
+
 /**
  * @author omenkk7
  * @description 网关会话服务
@@ -12,11 +14,11 @@ import jdk.nashorn.internal.runtime.regexp.joni.Config;
 public interface GatewaySession {
     /**
      * rpc调用
-     * @param uri
-     * @param parameter
+     * @param methodName
+     * @param parameters
      * @return 远程方法调用返回结果
      */
-    Object get(String uri,Object parameter);
+    Object get(  String methodName, Map<String,Object> parameters);
 
     /**
      * 获取代理对象

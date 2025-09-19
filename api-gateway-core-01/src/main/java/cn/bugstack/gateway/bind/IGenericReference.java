@@ -1,6 +1,8 @@
 package cn.bugstack.gateway.bind;
 
 
+import cn.bugstack.gateway.executor.result.SessionResult;
+
 import java.util.Map;
 
 /**
@@ -9,5 +11,5 @@ import java.util.Map;
  * @create 2025/8/7
  */
 public interface IGenericReference {
-  Object $invoke(Map<String,Object> map);
+  SessionResult $invoke(Map<String,Object> map);
 }

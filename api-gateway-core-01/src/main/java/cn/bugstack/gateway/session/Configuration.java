@@ -1,7 +1,12 @@
 package cn.bugstack.gateway.session;
 
+import cn.bugstack.gateway.authorization.IAuth;
+import cn.bugstack.gateway.authorization.auth.AuthService;
 import cn.bugstack.gateway.bind.MapperRegistry;
 import cn.bugstack.gateway.bind.IGenericReference;
+import cn.bugstack.gateway.datasource.Connection;
+import cn.bugstack.gateway.executor.Executor;
+import cn.bugstack.gateway.executor.SimpleExecutor;
 import cn.bugstack.gateway.mapping.HttpStatement;
 import org.apache.dubbo.config.ApplicationConfig;
 import org.apache.dubbo.config.ReferenceConfig;
@@ -19,9 +24,11 @@ public class Configuration {
 
     private final MapperRegistry mapperRegistry =new MapperRegistry(this);
 
-    final String gatewayName="api-gateway-test";
     //接口信息存储集合
     private final Map<String,HttpStatement> httpStatements=new HashMap();
+    //鉴权服务
+    private final IAuth auth=new AuthService();
+
     //rpc应用服务配置项
     private final Map<String,ApplicationConfig> applicationConfigMap =new HashMap<>();
     //rpc注册中心配置项
@@ -93,8 +100,31 @@ public class Configuration {
         httpStatements.put(httpStatement.getUri(),httpStatement);
     }
 
+    /**
+     * 获取该接口的信息
+     * @param uri
+     * @return
+     */
     public HttpStatement getHttpStatement(String uri){
         return httpStatements.get(uri);
     }
 
+    /**
+     * 根据连接创建执行器
+     * @param connection
+     * @return
+     */
+    public Executor newExecutor(Connection connection){
+        return new SimpleExecutor(this,connection);
+    }
+
+    /**
+     * 权限验证接口
+     * @param uId
+     * @param token
+     * @return
+     */
+    public boolean  authValidate(String uId,String token){
+        return auth.validate(uId,token);
+    }
 }

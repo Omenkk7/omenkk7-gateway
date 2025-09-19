@@ -1,8 +1,11 @@
 package cn.bugstack.gateway.socket;
 
 
+import cn.bugstack.gateway.session.Configuration;
 import cn.bugstack.gateway.session.defaults.DefaultGatewaySessionFactory;
+import cn.bugstack.gateway.socket.handler.AuthorizationHandler;
 import cn.bugstack.gateway.socket.handler.GatewayServerHandler;
+import cn.bugstack.gateway.socket.handler.ProtocolDataHandler;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelInitializer;
 import io.netty.channel.ChannelPipeline;
@@ -19,11 +22,14 @@ import io.netty.handler.codec.http.HttpResponseEncoder;
 public class GatewayChannelInitializer extends ChannelInitializer<SocketChannel> {
 
 
+    private final Configuration configuration;
     private final DefaultGatewaySessionFactory gatewaySessionFactory;
 
-    public GatewayChannelInitializer(DefaultGatewaySessionFactory gatewaySessionFactory) {
+    public GatewayChannelInitializer(Configuration configuration, DefaultGatewaySessionFactory gatewaySessionFactory) {
+        this.configuration = configuration;
         this.gatewaySessionFactory = gatewaySessionFactory;
     }
+
 
     @Override
     protected void initChannel(SocketChannel channel) throws Exception {
@@ -31,6 +37,12 @@ public class GatewayChannelInitializer extends ChannelInitializer<SocketChannel>
         line.addLast(new HttpRequestDecoder());
         line.addLast(new HttpResponseEncoder());
         line.addLast(new HttpObjectAggregator(1024 * 1024));
-        line.addLast(new GatewayServerHandler(gatewaySessionFactory));
+        //消息解析处理处理器
+        line.addLast(new GatewayServerHandler(configuration));
+        //鉴权服务处理器
+        line.addLast(new AuthorizationHandler(configuration));
+        //会话服务处理器
+        line.addLast(new ProtocolDataHandler(gatewaySessionFactory));
+
     }
 }

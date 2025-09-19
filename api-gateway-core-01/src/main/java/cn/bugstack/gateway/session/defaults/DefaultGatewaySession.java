@@ -5,6 +5,7 @@ import cn.bugstack.gateway.bind.IGenericReference;
 import cn.bugstack.gateway.datasource.Connection;
 import cn.bugstack.gateway.datasource.DataSource;
 import cn.bugstack.gateway.executor.Executor;
+import cn.bugstack.gateway.executor.result.SessionResult;
 import cn.bugstack.gateway.mapping.HttpStatement;
 import cn.bugstack.gateway.session.Configuration;
 import cn.bugstack.gateway.session.GatewaySession;
@@ -48,7 +49,7 @@ public class DefaultGatewaySession implements GatewaySession {
      * @return 远程方法调用返回结果
      */
     @Override
-    public Object get(String methodName, Map<String,Object> parameters) {
+    public SessionResult get(String methodName, Map<String,Object> parameters) {
         HttpStatement httpStatement = configuration.getHttpStatement(uri);
 
         //调用执行器获取结果

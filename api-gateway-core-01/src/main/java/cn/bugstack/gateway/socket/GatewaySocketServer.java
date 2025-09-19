@@ -1,6 +1,7 @@
 package cn.bugstack.gateway.socket;
 
 
+import cn.bugstack.gateway.session.Configuration;
 import cn.bugstack.gateway.session.defaults.DefaultGatewaySessionFactory;
 import cn.bugstack.gateway.socket.handler.GatewayServerHandler;
 import io.netty.bootstrap.ServerBootstrap;
@@ -28,6 +29,8 @@ public class GatewaySocketServer implements Callable<Channel> {
 
     //网关会话工厂
     private DefaultGatewaySessionFactory gatewaySessionFactory;
+    //配置
+    private Configuration configuration;
 
     public GatewaySocketServer( DefaultGatewaySessionFactory gatewaySessionFactory) {
         this.gatewaySessionFactory = gatewaySessionFactory;
@@ -47,7 +50,7 @@ public class GatewaySocketServer implements Callable<Channel> {
             bootstrap.group(boss,worker)
                     .channel(NioServerSocketChannel.class)
                     .option(ChannelOption.SO_BACKLOG, 128)
-                    .childHandler(new GatewayChannelInitializer(gatewaySessionFactory));//将网关会话工厂注入，后续进入网关服务生成
+                    .childHandler(new GatewayChannelInitializer(configuration,gatewaySessionFactory));//将网关会话工厂注入，后续进入网关服务生成
             channelFuture = bootstrap.bind(new InetSocketAddress(7397)).syncUninterruptibly();
             this.channel = channelFuture.channel();
         }catch (Exception e) {

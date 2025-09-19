@@ -18,7 +18,7 @@ import java.util.Optional;
 
 /**
  * @author omenkk7
- * @description 参数信息的处理和封装
+ * @description 网络请求参数参信息的处理和封装
  * @create 2025/9/11
  */
 public class RequestParser {
@@ -31,7 +31,7 @@ public class RequestParser {
     }
 
 
-    public Map<String, Object> requestObj() {
+    public Map<String, Object> parse() {
 
         //获取参数存储格式
        // String contentType = getContentType();
